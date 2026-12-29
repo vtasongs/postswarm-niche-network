@@ -1,27 +1,105 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/api/page" },
-    { "source": "/sitemap.xml", "destination": "/api/feed?kind=sitemap" },
-    { "source": "/robots.txt", "destination": "/api/feed?kind=robots" },
-    { "source": "/posts/:slug", "destination": "/api/page?slug=:slug" },
-    { "source": "/about", "destination": "/api/page?page=about" },
-    { "source": "/contact", "destination": "/api/page?page=contact" },
-    { "source": "/privacy", "destination": "/api/page?page=privacy" },
-    { "source": "/:site/api/posts", "destination": "/api/posts?site=:site" },
-    { "source": "/:site/posts/:slug", "destination": "/api/page?site=:site&slug=:slug" },
-    { "source": "/:site/about", "destination": "/api/page?site=:site&page=about" },
-    { "source": "/:site/contact", "destination": "/api/page?site=:site&page=contact" },
-    { "source": "/:site/privacy", "destination": "/api/page?site=:site&page=privacy" },
-    { "source": "/:site", "destination": "/api/page?site=:site" }
+    {
+      "source": "/",
+      "destination": "/api/page"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/feed?kind=sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/feed?kind=robots"
+    },
+    {
+      "source": "/posts/:slug",
+      "destination": "/api/page?slug=:slug"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/page?page=about"
+    },
+    {
+      "source": "/contact",
+      "destination": "/api/page?page=contact"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/page?page=privacy"
+    },
+    {
+      "source": "/:site/api/posts",
+      "destination": "/api/posts?site=:site"
+    },
+    {
+      "source": "/:site/posts/:slug",
+      "destination": "/api/page?site=:site&slug=:slug"
+    },
+    {
+      "source": "/:site/about",
+      "destination": "/api/page?site=:site&page=about"
+    },
+    {
+      "source": "/:site/contact",
+      "destination": "/api/page?site=:site&page=contact"
+    },
+    {
+      "source": "/:site/privacy",
+      "destination": "/api/page?site=:site&page=privacy"
+    },
+    {
+      "source": "/:site",
+      "destination": "/api/page?site=:site"
+    }
   ],
   "headers": [
     {
       "source": "/:site/api/posts",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     },
     {
       "source": "/api/posts",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://adsbygoogle.js; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
     }
   ]
 }
