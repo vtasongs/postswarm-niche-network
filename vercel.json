@@ -5,6 +5,9 @@
     { "source": "/robots.txt", "destination": "/api/feed?kind=robots" },
     { "source": "/:site/api/posts", "destination": "/api/posts?site=:site" },
     { "source": "/:site/posts/:slug", "destination": "/api/page?site=:site&slug=:slug" },
+    { "source": "/:site/about", "destination": "/api/page?site=:site&page=about" },
+    { "source": "/:site/contact", "destination": "/api/page?site=:site&page=contact" },
+    { "source": "/:site/privacy", "destination": "/api/page?site=:site&page=privacy" },
     { "source": "/:site", "destination": "/api/page?site=:site" }
   ],
   "headers": [

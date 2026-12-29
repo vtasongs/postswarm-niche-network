@@ -1,6 +1,6 @@
 import { SITES, SITE_BY_SLUG } from '../lib/sites.js';
 import { listPosts, getPost } from '../lib/store.js';
-import { renderNetworkIndex, renderSiteHome, renderPost, renderNotFound } from '../lib/render.js';
+import { renderNetworkIndex, renderSiteHome, renderPost, renderStaticPage, renderNotFound } from '../lib/render.js';
 
 function sendHtml(res, status, html, headOnly) {
   res.statusCode = status;
@@ -31,6 +31,13 @@ export default async function handler(req, res) {
     }
     const site = SITE_BY_SLUG[siteSlug];
     if (!site) return sendHtml(res, 404, renderNotFound('Unknown site.'), isHead);
+
+    const pageKey = String(req.query.page || '').toLowerCase();
+    if (pageKey) {
+      const pageHtml = renderStaticPage(site, pageKey);
+      if (!pageHtml) return sendHtml(res, 404, renderNotFound('That page does not exist.'), isHead);
+      return sendHtml(res, 200, pageHtml, isHead);
+    }
 
     if (postSlug) {
       const post = await getPost(siteSlug, postSlug);
