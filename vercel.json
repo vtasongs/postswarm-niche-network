@@ -3,6 +3,10 @@
     { "source": "/", "destination": "/api/page" },
     { "source": "/sitemap.xml", "destination": "/api/feed?kind=sitemap" },
     { "source": "/robots.txt", "destination": "/api/feed?kind=robots" },
+    { "source": "/posts/:slug", "destination": "/api/page?slug=:slug" },
+    { "source": "/about", "destination": "/api/page?page=about" },
+    { "source": "/contact", "destination": "/api/page?page=contact" },
+    { "source": "/privacy", "destination": "/api/page?page=privacy" },
     { "source": "/:site/api/posts", "destination": "/api/posts?site=:site" },
     { "source": "/:site/posts/:slug", "destination": "/api/page?site=:site&slug=:slug" },
     { "source": "/:site/about", "destination": "/api/page?site=:site&page=about" },
@@ -13,6 +17,10 @@
   "headers": [
     {
       "source": "/:site/api/posts",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/api/posts",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     }
   ]

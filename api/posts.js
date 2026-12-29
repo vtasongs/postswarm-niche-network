@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
-import { SITE_BY_SLUG } from '../lib/sites.js';
+import { getWebsiteBySlug } from '../lib/websites.js';
 import { listPosts, getPost, savePost } from '../lib/store.js';
 import { sanitizeHtml, slugifyTitle } from '../lib/render.js';
+import { resolveTenant } from '../lib/tenant.js';
 
 function json(res, status, data) {
   res.statusCode = status;
@@ -64,14 +65,29 @@ function publicOrigin(req) {
   return `${proto}://${host}`;
 }
 
+// A publication can be published to through the shared host path
+// (/<site>/api/posts) or through its verified custom domain (/api/posts).
+// On a custom domain the site is taken from the Host header, never the query.
+async function resolvePublishTarget(req, querySite) {
+  const tenant = await resolveTenant(req);
+  if (tenant.mode === 'custom') {
+    return { site: getWebsiteBySlug(tenant.siteSlug), origin: tenant.origin, basePath: '' };
+  }
+  if (tenant.mode === 'unknown') return { site: null, origin: '', basePath: '' };
+  const site = getWebsiteBySlug(querySite);
+  return { site, origin: publicOrigin(req), basePath: `/${querySite}` };
+}
+
 function cleanString(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
 export default async function handler(req, res) {
-  const siteSlug = String(req.query.site || '').toLowerCase();
-  const site = SITE_BY_SLUG[siteSlug];
+  const querySite = String(req.query.site || '').toLowerCase();
+  const target = await resolvePublishTarget(req, querySite);
+  const site = target.site;
   if (!site) return json(res, 404, { ok: false, error: 'Unknown site.' });
+  const siteSlug = site.slug;
 
   if (req.method === 'GET') {
     try {
@@ -81,7 +97,7 @@ export default async function handler(req, res) {
           title: p.title,
           slug: p.slug,
           excerpt: p.excerpt || '',
-          url: `${publicOrigin(req)}/${siteSlug}/posts/${p.slug}`,
+          url: `${target.origin}${target.basePath}/posts/${p.slug}`,
           publishedAt: p.publishedAt,
         }));
       return json(res, 200, { ok: true, site: siteSlug, name: site.name, count: posts.length, posts });
@@ -147,7 +163,7 @@ export default async function handler(req, res) {
       updatedAt: now,
     };
     await savePost(siteSlug, slug, post);
-    const url = `${publicOrigin(req)}/${siteSlug}/posts/${slug}`;
+    const url = `${target.origin}${target.basePath}/posts/${slug}`;
     return json(res, existing ? 200 : 201, { ok: true, url, slug, status });
   } catch (err) {
     console.error('publish error:', err?.message || err);
