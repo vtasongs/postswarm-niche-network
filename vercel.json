@@ -29,8 +29,20 @@
       "destination": "/api/page?page=privacy"
     },
     {
+      "source": "/advertise",
+      "destination": "/api/page?page=advertise"
+    },
+    {
       "source": "/:site/api/posts",
       "destination": "/api/posts?site=:site"
+    },
+    {
+      "source": "/:site/api/subscribe",
+      "destination": "/api/subscribe?site=:site"
+    },
+    {
+      "source": "/:site/api/contact",
+      "destination": "/api/contact?site=:site"
     },
     {
       "source": "/:site/posts/:slug",
@@ -47,6 +59,10 @@
     {
       "source": "/:site/privacy",
       "destination": "/api/page?site=:site&page=privacy"
+    },
+    {
+      "source": "/:site/advertise",
+      "destination": "/api/page?site=:site&page=advertise"
     },
     {
       "source": "/:site",

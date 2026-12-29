@@ -14,7 +14,7 @@ function xmlEscape(value) {
 
 export async function urlsForSite(site, baseSuffix, origin, lister = listPosts) {
   const base = `${origin}${baseSuffix}`;
-  const urls = [base, `${base}/about`, `${base}/contact`, `${base}/privacy`];
+  const urls = [base, `${base}/about`, `${base}/contact`, `${base}/advertise`, `${base}/privacy`];
   try {
     const posts = (await lister(site.slug)).filter((p) => p.status !== 'draft');
     for (const post of posts) urls.push(`${base}/posts/${post.slug}`);

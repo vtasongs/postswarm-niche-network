@@ -60,9 +60,12 @@ export default async function handler(req, res) {
 
     const isCustom = tenant.mode === 'custom';
     const siteSlug = isCustom ? tenant.siteSlug : querySite;
+    const FLASH_NOTICES = new Set(['subscribed', 'subscribe_error', 'contact_sent', 'contact_error']);
+    const notice = String(req.query.notice || '');
+    const flash = FLASH_NOTICES.has(notice) ? notice : '';
     const ctx = isCustom
-      ? { origin: tenant.origin, basePath: '' }
-      : { origin: sharedOrigin(req), basePath: `/${siteSlug}` };
+      ? { origin: tenant.origin, basePath: '', flash }
+      : { origin: sharedOrigin(req), basePath: `/${siteSlug}`, flash };
 
     if (!isCustom && !siteSlug) {
       return sendHtml(res, 200, renderNetworkIndex(SITES), isHead);
