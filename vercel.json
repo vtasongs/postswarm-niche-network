@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/api/page" },
+    { "source": "/sitemap.xml", "destination": "/api/feed?kind=sitemap" },
+    { "source": "/robots.txt", "destination": "/api/feed?kind=robots" },
     { "source": "/:site/api/posts", "destination": "/api/posts?site=:site" },
     { "source": "/:site/posts/:slug", "destination": "/api/page?site=:site&slug=:slug" },
     { "source": "/:site", "destination": "/api/page?site=:site" }

@@ -140,6 +140,7 @@ export default async function handler(req, res) {
       image: cleanString(body.image, 1000),
       imageAlt: cleanString(body.imageAlt, 250),
       imageAttribution: cleanString(body.imageAttribution, 250),
+      authorName: cleanString(body.authorName, 120) || existing?.authorName || '',
       status,
       source: existing?.source || 'PostSwarm',
       publishedAt: existing?.publishedAt || now,
