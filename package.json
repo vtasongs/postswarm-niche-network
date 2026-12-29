@@ -1,0 +1,11 @@
+{
+  "name": "postswarm-niche-network",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "check": "node --check api/page.js && node --check api/posts.js && node --check lib/render.js && node --check lib/store.js && node --check lib/sites.js"
+  }
+}

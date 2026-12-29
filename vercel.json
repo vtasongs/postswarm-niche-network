@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/page" },
+    { "source": "/:site/api/posts", "destination": "/api/posts?site=:site" },
+    { "source": "/:site/posts/:slug", "destination": "/api/page?site=:site&slug=:slug" },
+    { "source": "/:site", "destination": "/api/page?site=:site" }
+  ],
+  "headers": [
+    {
+      "source": "/:site/api/posts",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}
