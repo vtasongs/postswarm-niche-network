@@ -6,6 +6,6 @@
     "node": "24.x"
   },
   "scripts": { "test": "node scripts/test-platform.mjs",
-    "check": "node --check api/page.js && node --check api/posts.js && node --check api/domains.js && node --check api/feed.js && node --check lib/render.js && node --check lib/store.js && node --check lib/sites.js && node --check lib/websites.js && node --check lib/tenant.js"
+    "check": "node --check api/page.js && node --check api/posts.js && node --check api/domains.js && node --check api/feed.js && node --check api/subscribe.js && node --check api/contact.js && node --check api/tenant-data.js && node --check lib/forms.js && node --check lib/tenantData.js && node --check lib/render.js && node --check lib/store.js && node --check lib/sites.js && node --check lib/websites.js && node --check lib/tenant.js"
   }
 }
