@@ -24,7 +24,7 @@ import {
 import { resolveTenant } from '../lib/tenant.js';
 import { WEBSITES, WEBSITE_BY_SLUG, getWebsiteBySlug } from '../lib/websites.js';
 import { SITES } from '../lib/sites.js';
-import { renderSiteHome, renderPost, renderStaticPage } from '../lib/render.js';
+import { renderSiteHome, renderPost, renderStaticPage, detectCommercialContent } from '../lib/render.js';
 import { buildFeedUrls } from '../api/feed.js';
 import { sitePostPath, readDataFile } from '../lib/store.js';
 import { createTenantDataStore, collectionPath } from '../lib/tenantData.js';
@@ -425,6 +425,32 @@ await domainsHandler({ method: 'OPTIONS', headers: {}, query: {} }, optRes);
 check('domains API OPTIONS -> 204', optRes.statusCode, 204);
 if (prevAdmin !== undefined) process.env.DOMAIN_ADMIN_TOKEN = prevAdmin;
 if (prevSite !== undefined) process.env.SITE_PUBLISH_TOKEN = prevSite;
+
+// ---------- conditional commercial disclosure ----------
+const dSite = WEBSITES[0];
+const dCtx = { origin: 'https://postswarm-niche-network.vercel.app', basePath: `/${dSite.slug}` };
+const dBase = {
+  slug: 'disclosure-test',
+  title: 'Disclosure test',
+  excerpt: 'Excerpt.',
+  html: '<p>Plain editorial article with no commercial links.</p>',
+  markdown: 'Plain editorial article.',
+  tags: ['guide'],
+  publishedAt: '2026-12-01T00:00:00.000Z',
+};
+const dRender = (extra) => renderPost(dSite, { ...dBase, ...extra }, [], dCtx);
+const dPlain = dRender({});
+check('plain post has no disclosure box', dPlain.includes('class="disclosure-box"'), false);
+check('plain post uses single-column footer grid', dPlain.includes('article-bottom-grid single'), true);
+check('plain post still renders author box', dPlain.includes('class="authorbox"'), true);
+check('affiliate heading detected', detectCommercialContent({ ...dBase, markdown: '### Where to find it\n\n**[Widget](https://shop.example/w)**' }), { affiliate: true, sponsored: false });
+check('rel sponsored detected', detectCommercialContent({ ...dBase, html: '<a rel="sponsored nofollow" href="https://shop.example/x">x</a>' }).affiliate, true);
+check('sponsored tag detected', detectCommercialContent({ ...dBase, tags: ['Sponsored'] }), { affiliate: false, sponsored: true });
+check('explicit flags detected', detectCommercialContent({ ...dBase, affiliate: true, sponsored: true }), { affiliate: true, sponsored: true });
+check('plain editorial mention not flagged', detectCommercialContent({ ...dBase, html: '<p>We spoke to an affiliate manager.</p>' }), { affiliate: false, sponsored: false });
+check('affiliate-only disclosure copy', dRender({ affiliate: true }).includes('This article contains affiliate links.'), true);
+check('sponsored-only disclosure copy', dRender({ sponsored: true }).includes('This article is sponsored content.'), true);
+check('affiliate+sponsored disclosure copy', dRender({ affiliate: true, sponsored: true }).includes('contains affiliate links and sponsored content'), true);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

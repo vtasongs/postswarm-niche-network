@@ -157,6 +157,8 @@ export default async function handler(req, res) {
       imageAlt: cleanString(body.imageAlt, 250),
       imageAttribution: cleanString(body.imageAttribution, 250),
       authorName: cleanString(body.authorName, 120) || existing?.authorName || '',
+      sponsored: body.sponsored === true || existing?.sponsored === true,
+      affiliate: body.affiliate === true || existing?.affiliate === true,
       status,
       source: existing?.source || 'PostSwarm',
       publishedAt: existing?.publishedAt || now,
