@@ -343,6 +343,7 @@ check('custom sitemap root paths only', customFeed, [
   'https://ledgerwise.com',
   'https://ledgerwise.com/about',
   'https://ledgerwise.com/contact',
+  'https://ledgerwise.com/advertise',
   'https://ledgerwise.com/privacy',
   'https://ledgerwise.com/posts/p1',
 ]);
